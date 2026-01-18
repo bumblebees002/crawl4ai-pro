@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crawl4ai-pro"
+version = "1.0.0"
+description = "A wrapper for Crawl4AI with extra features like CAPTCHA solving, proxy rotation, and LLM-powered crawling"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Md Adel", email = "bombusbumblebees002@gmail.com"}
+]
+maintainers = [
+    {name = "Md Adel", email = "bombusbumblebees002@gmail.com"}
+]
+keywords = [
+    "web-scraping",
+    "crawler",
+    "crawl4ai",
+    "captcha",
+    "proxy",
+    "llm",
+    "ai",
+    "automation"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "aiohttp>=3.9.0",
+    "requests>=2.31.0",
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+queue = ["redis>=5.0.0"]
+pdf = ["pypdf>=3.0.0", "pdfplumber>=0.10.0"]
+vector = ["chromadb>=0.4.0"]
+export = ["openpyxl>=3.1.0", "pandas>=2.0.0", "pyarrow>=14.0.0"]
+all = [
+    "redis>=5.0.0",
+    "pypdf>=3.0.0",
+    "pdfplumber>=0.10.0",
+    "chromadb>=0.4.0",
+    "openpyxl>=3.1.0",
+    "pandas>=2.0.0",
+    "pyarrow>=14.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/bumblebees002/crawl4ai-pro"
+Documentation = "https://github.com/bumblebees002/crawl4ai-pro#readme"
+Repository = "https://github.com/bumblebees002/crawl4ai-pro.git"
+Issues = "https://github.com/bumblebees002/crawl4ai-pro/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crawl4ai_pro*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311', 'py312']
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,38 @@
+# Crawler4AI Pro - Requirements
+# Core dependencies
+aiohttp>=3.9.0
+requests>=2.31.0
+
+# CAPTCHA solving (optional - install based on your solver)
+# No additional deps needed - uses HTTP APIs
+
+# Proxy management
+# No additional deps needed
+
+# LLM integration
+openai>=1.0.0  # For OpenAI-compatible APIs
+
+# Queue backends (optional)
+redis>=5.0.0  # For Redis queue backend
+# pika>=1.3.0  # For RabbitMQ (uncomment if needed)
+
+# Data extraction
+pypdf>=3.0.0  # PDF text extraction
+pdfplumber>=0.10.0  # PDF table extraction (optional)
+
+# Vision/Audio (optional)
+# Uses OpenAI API - no additional deps
+
+# Vector stores (install based on your choice)
+chromadb>=0.4.0  # Local vector store
+# pinecone-client>=3.0.0  # Pinecone (uncomment if needed)
+# weaviate-client>=4.0.0  # Weaviate (uncomment if needed)
+# qdrant-client>=1.7.0  # Qdrant (uncomment if needed)
+
+# Export formats
+openpyxl>=3.1.0  # Excel export
+pandas>=2.0.0  # Parquet export and data manipulation
+pyarrow>=14.0.0  # Parquet support
+
+# Utilities
+python-dotenv>=1.0.0  # Environment variable loading
